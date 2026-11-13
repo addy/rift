@@ -1,0 +1,33 @@
+[package]
+name = "rift"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91"
+description = "Secure, fast peer-to-peer file transfer with short pairing codes"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+iroh = "1.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util", "sync", "time", "signal"] }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ring = "0.17"
+libcrux-ml-kem = "0.0.11"
+pake-cpace = { git = "https://github.com/1Password/cpace", rev = "7e2e42c7d359969f4356292c2bd2cf3ff6eeeecc" }
+blake3 = { version = "1", features = ["rayon"] }
+serde = { version = "1", features = ["derive"] }
+postcard = { version = "1", features = ["use-std"] }
+bip39 = "2"
+zeroize = "1"
+indicatif = "0.18"
+data-encoding = "2"
+walkdir = "2"
+
+[dev-dependencies]
+# Local relay and DNS servers for the rendezvous test.
+iroh = { version = "1.4", features = ["test-utils"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
