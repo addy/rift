@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" fill="none">
+  <defs>
+    <linearGradient id="hbg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#0F1524"/>
+    </linearGradient>
+    <radialGradient id="hglow-l-dark" cx="18%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.15"/>
+      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hglow-r-dark" cx="82%" cy="55%" r="38%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0F1524" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hrift-edge-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#22D3EE" stop-opacity="0.75"/>
+      <stop offset="70%" stop-color="#818CF8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="hclip-dark">
+      <rect x="0.5" y="0.5" width="1279" height="359" rx="20"/>
+    </clipPath>
+    
+    <linearGradient id="hero-dark-slab-l" x1="15%" y1="10%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="hero-dark-slab-r" x1="10%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="hero-dark-beam" x1="65%" y1="0%" x2="35%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="45%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <filter id="hero-dark-glow" x="-40%" y="-20%" width="180%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#hclip-dark)">
+    <rect width="1280" height="360" fill="url(#hbg-dark)"/>
+    <rect width="1280" height="360" fill="url(#hglow-l-dark)"/>
+    <rect width="1280" height="360" fill="url(#hglow-r-dark)"/>
+    <line x1="680" y1="0" x2="560" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="724" y1="0" x2="604" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="768" y1="0" x2="648" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="812" y1="0" x2="692" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="856" y1="0" x2="736" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="900" y1="0" x2="780" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="944" y1="0" x2="824" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="988" y1="0" x2="868" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="1032" y1="0" x2="912" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="1076" y1="0" x2="956" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="1120" y1="0" x2="1000" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="1164" y1="0" x2="1044" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="1208" y1="0" x2="1088" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/><line x1="1252" y1="0" x2="1132" y2="360" stroke="#1E293B" stroke-width="1" opacity="0.08"/>
+    <!-- Top subtle luminous accent line -->
+    <rect x="0" y="0" width="1280" height="2" fill="#6366F1"/>
+
+    <!-- Logo Mark + Wordmark -->
+    <g transform="translate(52, 46) scale(0.32)">
+      
+  <g>
+    <path d="M 90.00 116.00 Q 90.00 88.00 118.00 88.00 L 266.28 88.00 Q 278.28 88.00 274.47 99.38 L 183.60 370.62 Q 179.79 382.00 167.79 382.00 L 118.00 382.00 Q 90.00 382.00 90.00 354.00 Z" fill="url(#hero-dark-slab-l)"/>
+    <path d="M 328.40 141.38 Q 332.21 130.00 344.21 130.00 L 394.00 130.00 Q 422.00 130.00 422.00 158.00 L 422.00 396.00 Q 422.00 424.00 394.00 424.00 L 245.72 424.00 Q 233.72 424.00 237.53 412.62 Z" fill="url(#hero-dark-slab-r)"/>
+    <path d="M 272.93 98.00 L 181.14 372.00" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    <path d="M 330.86 140.00 L 239.07 414.00" stroke="#818CF8" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    <path d="M 323.58 53.85 Q 324.34 52.00 323.85 53.94 L 287.47 198.48 Q 283.57 214.00 278.31 229.11 L 259.61 282.89 Q 254.35 298.00 248.26 312.80 L 188.42 458.15 Q 187.66 460.00 188.15 458.06 L 224.53 313.52 Q 228.43 298.00 233.69 282.89 L 252.39 229.11 Q 257.65 214.00 263.74 199.20 Z" fill="url(#hero-dark-beam)" filter="url(#hero-dark-glow)"/>
+    <path d="M 308.59 98.94 Q 308.93 98.00 308.64 98.96 L 261.38 252.18 Q 260.20 256.00 258.84 259.76 L 203.41 413.06 Q 203.07 414.00 203.36 413.04 L 250.62 259.82 Q 251.80 256.00 253.16 252.24 Z" fill="#FFFFFF" opacity="0.92"/>
+  </g>
+    </g>
+    <g transform="translate(226, 74) scale(0.54)">
+      
+    <path d="M 0 68 L 28 68 L 28 94 C 40 74, 59 64, 84 64 L 108 64 L 98 93 L 82 93 C 50 93, 30 112, 30 144 L 30 196 L 0 196 Z" fill="#F8FAFC"/>
+    <path d="M 144 68 L 174 68 L 174 196 L 144 196 Z" fill="#F8FAFC"/>
+    <path d="M 149 14 L 179 14 L 169 44 L 139 44 Z" fill="#22D3EE"/>
+    <path d="M 240 196 L 240 96 L 212 96 L 212 68 L 240 68 L 240 62 C 240 28, 262 12, 298 12 L 324 12 L 314 40 L 298 40 C 278 40, 270 48, 270 64 L 270 68 L 314 68 L 304 96 L 270 96 L 270 196 Z" fill="#F8FAFC"/>
+    <path d="M 374 34 L 404 24 L 404 68 L 448 68 L 438 96 L 404 96 L 404 146 C 404 162, 412 170, 430 170 L 452 170 L 442 198 L 424 198 C 390 198, 374 182, 374 148 L 374 96 L 346 96 L 346 68 L 374 68 Z" fill="#F8FAFC"/>
+    </g>
+
+    <!-- Tagline -->
+    <text x="72" y="226" font-family="'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="500" fill="#F8FAFC" letter-spacing="-0.2">
+      Send files directly to another computer.
+    </text>
+    <text x="72" y="255" font-family="'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#94A3B8">
+      Post-quantum encrypted, peer-to-peer over QUIC, paired with a short spoken code.
+    </text>
+
+    <!-- Technical pills -->
+    <rect x="72" y="276" width="174" height="32" rx="16" fill="#111827" stroke="#263248" stroke-width="1"/><text x="159.0" y="296.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#94A3B8">QUIC + NAT Traversal</text><rect x="258" y="276" width="178" height="32" rx="16" fill="#111827" stroke="#263248" stroke-width="1"/><text x="347.0" y="296.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#94A3B8">CPace + ML-KEM-1024</text><rect x="448" y="276" width="120" height="32" rx="16" fill="#111827" stroke="#263248" stroke-width="1"/><text x="508.0" y="296.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#94A3B8">AES-256-GCM</text><rect x="580" y="276" width="134" height="32" rx="16" fill="#111827" stroke="#263248" stroke-width="1"/><text x="647.0" y="296.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#94A3B8">BLAKE3 Resume</text>
+
+    <!-- Right-side miniature terminal preview card -->
+    <g transform="translate(766, 62)">
+      <rect x="0" y="0" width="452" height="236" rx="14" fill="#0C1018" stroke="#233046" stroke-width="1.2"/>
+      <!-- Window chrome -->
+      <rect x="0" y="0" width="452" height="34" rx="14" fill="#131A29"/>
+      <rect x="0" y="20" width="452" height="14" fill="#131A29"/>
+      <line x1="0" y1="34" x2="452" y2="34" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="20" cy="17" r="4.5" fill="#475569"/>
+      <circle cx="36" cy="17" r="4.5" fill="#475569"/>
+      <circle cx="52" cy="17" r="4.5" fill="#475569"/>
+      <text x="226" y="21" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748B">rift — direct p2p transfer</text>
+
+      <!-- Terminal lines -->
+      <text x="22" y="64" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#22D3EE">$</text>
+      <text x="38" y="64" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#F8FAFC">rift send holiday-photos/</text>
+
+      <text x="22" y="90" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#94A3B8">Sending 412 files (3.81 GiB)</text>
+      <text x="22" y="110" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.8" fill="#64748B">Relay: https://use1-1.relay.iroh.network.n0.computer./</text>
+
+      <text x="22" y="138" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#94A3B8">On the other computer, run:</text>
+
+      <!-- Highlighted pairing code pill -->
+      <rect x="22" y="150" width="408" height="36" rx="8" fill="#111B2E" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="36" y="173" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">rift receive <tspan font-weight="600" fill="#22D3EE">4821-ocean-tiger-maple</tspan></text>
+
+      <!-- Mini progress bar -->
+      <text x="22" y="213" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#CBD5E1">3.81 GiB</text>
+      <rect x="92" y="203" width="188" height="10" rx="5" fill="#1E293B"/>
+      <rect x="92" y="203" width="188" height="10" rx="5" fill="#6366F1" opacity="0.95"/>
+      <rect x="92" y="203" width="188" height="10" rx="5" fill="#22D3EE" opacity="0.75"/>
+      <text x="292" y="213" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#34D399">284.8 MiB/s</text>
+      <text x="386" y="213" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748B">direct</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="359" rx="20" stroke="#1E293B" stroke-width="1"/>
+</svg>

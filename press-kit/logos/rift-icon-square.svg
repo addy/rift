@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="tile-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111625"/>
+      <stop offset="55%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#0D1220"/>
+    </linearGradient>
+    <radialGradient id="tile-aura" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tile-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#1E293B" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.45"/>
+    </linearGradient>
+    
+    <linearGradient id="tile-slab-l" x1="15%" y1="10%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="tile-slab-r" x1="10%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="tile-beam" x1="65%" y1="0%" x2="35%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="45%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <filter id="tile-glow" x="-40%" y="-20%" width="180%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#tile-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#tile-aura)"/>
+  <rect x="17.5" y="17.5" width="477" height="477" rx="106.5" stroke="url(#tile-stroke)" stroke-width="3"/>
+  <g transform="translate(56, 56) scale(0.78125)">
+    
+  <g>
+    <path d="M 90.00 116.00 Q 90.00 88.00 118.00 88.00 L 266.28 88.00 Q 278.28 88.00 274.47 99.38 L 183.60 370.62 Q 179.79 382.00 167.79 382.00 L 118.00 382.00 Q 90.00 382.00 90.00 354.00 Z" fill="url(#tile-slab-l)"/>
+    <path d="M 328.40 141.38 Q 332.21 130.00 344.21 130.00 L 394.00 130.00 Q 422.00 130.00 422.00 158.00 L 422.00 396.00 Q 422.00 424.00 394.00 424.00 L 245.72 424.00 Q 233.72 424.00 237.53 412.62 Z" fill="url(#tile-slab-r)"/>
+    <path d="M 272.93 98.00 L 181.14 372.00" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    <path d="M 330.86 140.00 L 239.07 414.00" stroke="#818CF8" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    <path d="M 323.58 53.85 Q 324.34 52.00 323.85 53.94 L 287.47 198.48 Q 283.57 214.00 278.31 229.11 L 259.61 282.89 Q 254.35 298.00 248.26 312.80 L 188.42 458.15 Q 187.66 460.00 188.15 458.06 L 224.53 313.52 Q 228.43 298.00 233.69 282.89 L 252.39 229.11 Q 257.65 214.00 263.74 199.20 Z" fill="url(#tile-beam)" filter="url(#tile-glow)"/>
+    <path d="M 308.59 98.94 Q 308.93 98.00 308.64 98.96 L 261.38 252.18 Q 260.20 256.00 258.84 259.76 L 203.41 413.06 Q 203.07 414.00 203.36 413.04 L 250.62 259.82 Q 251.80 256.00 253.16 252.24 Z" fill="#FFFFFF" opacity="0.92"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 660" width="1440" height="660" fill="none">
+  <defs>
+    <linearGradient id="arch-bar-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <clipPath id="arch-clip-light">
+      <rect x="0.5" y="0.5" width="1439" height="659" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#arch-clip-light)">
+    <rect width="1440" height="660" fill="#F8FAFC"/>
+    <rect x="0" y="0" width="1440" height="3.5" fill="url(#arch-bar-light)"/>
+
+    <!-- Header -->
+    <text x="56" y="54" font-family="'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0B1120" letter-spacing="-0.4">
+      rift — Cryptographic &amp; Transport Architecture
+    </text>
+    <text x="56" y="80" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#475569">
+      End-to-end encrypted peer-to-peer file transfer · zero storage servers · github.com/addy/rift
+    </text>
+
+    <!-- Peer Endpoint Columns -->
+    <!-- Sender Column -->
+    <rect x="52" y="102" width="232" height="34" rx="8" fill="#F1F5F9" stroke="#0891B2" stroke-width="1.2"/>
+    <text x="168" y="123.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0891B2">SENDER  (rift send)</text>
+    <line x1="168" y1="136" x2="168" y2="622" stroke="#CBD5E1" stroke-width="2"/>
+
+    <!-- Receiver Column -->
+    <rect x="1156" y="102" width="232" height="34" rx="8" fill="#F1F5F9" stroke="#4F46E5" stroke-width="1.2"/>
+    <text x="1272" y="123.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#4F46E5">RECEIVER  (rift receive)</text>
+    <line x1="1272" y1="136" x2="1272" y2="622" stroke="#CBD5E1" stroke-width="2"/>
+
+    <!-- Five Protocol Layers -->
+    
+    <!-- Connector rails to card -->
+    <line x1="168" y1="190" x2="256" y2="190" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="168" cy="190" r="5" fill="#D97706"/>
+    <line x1="1184" y1="190" x2="1272" y2="190" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="1272" cy="190" r="5" fill="#D97706"/>
+
+    <!-- Step Card -->
+    <rect x="256" y="148" width="928" height="84" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="256" y="148" width="5" height="84" rx="2.5" fill="#D97706"/>
+
+    <!-- Step Number Badge -->
+    <rect x="278" y="166" width="44" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="300" y="183.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#D97706">01</text>
+
+    <!-- Direction Glyph -->
+    <text x="300" y="214" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="16" fill="#64748B">↔</text>
+
+    <!-- Text Content -->
+    <text x="342" y="175" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#D97706" letter-spacing="0.8">OUT-OF-BAND PAIRING</text>
+    <text x="342" y="198" font-family="'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#0B1120">Short BIP-39 code (4821-ocean-tiger-maple, 33-bit, max 3 guesses) or 256-bit --ticket</text>
+    <text x="342" y="219" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">Nameplate derives sender endpoint id; whole secret authenticates PAKE</text>
+    <!-- Connector rails to card -->
+    <line x1="168" y1="288" x2="256" y2="288" stroke="#0891B2" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="168" cy="288" r="5" fill="#0891B2"/>
+    <line x1="1184" y1="288" x2="1272" y2="288" stroke="#0891B2" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="1272" cy="288" r="5" fill="#0891B2"/>
+
+    <!-- Step Card -->
+    <rect x="256" y="246" width="928" height="84" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="256" y="246" width="5" height="84" rx="2.5" fill="#0891B2"/>
+
+    <!-- Step Number Badge -->
+    <rect x="278" y="264" width="44" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="300" y="281.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0891B2">02</text>
+
+    <!-- Direction Glyph -->
+    <text x="300" y="312" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="16" fill="#64748B">⇄</text>
+
+    <!-- Text Content -->
+    <text x="342" y="273" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0891B2" letter-spacing="0.8">RENDEZVOUS &amp; QUIC TRANSPORT</text>
+    <text x="342" y="296" font-family="'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#0B1120">iroh 1.4 NAT hole-punching for direct peer-to-peer QUIC + TLS 1.3</text>
+    <text x="342" y="317" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">n0 public relays by default · self-host --relay / RIFT_RELAY_TOKEN · --offline LAN</text>
+    <!-- Connector rails to card -->
+    <line x1="168" y1="386" x2="256" y2="386" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="168" cy="386" r="5" fill="#4F46E5"/>
+    <line x1="1184" y1="386" x2="1272" y2="386" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="1272" cy="386" r="5" fill="#4F46E5"/>
+
+    <!-- Step Card -->
+    <rect x="256" y="344" width="928" height="84" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="256" y="344" width="5" height="84" rx="2.5" fill="#4F46E5"/>
+
+    <!-- Step Number Badge -->
+    <rect x="278" y="362" width="44" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="300" y="379.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#4F46E5">03</text>
+
+    <!-- Direction Glyph -->
+    <text x="300" y="410" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="16" fill="#64748B">⇄</text>
+
+    <!-- Text Content -->
+    <text x="342" y="371" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#4F46E5" letter-spacing="0.8">HYBRID POST-QUANTUM HANDSHAKE</text>
+    <text x="342" y="394" font-family="'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#0B1120">CPace PAKE (ristretto255, SHA-512) + ML-KEM-1024 (libcrux-ml-kem), bound to TLS exporter</text>
+    <text x="342" y="415" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">3-message transcript MAC via HKDF-SHA512 / HMAC-SHA512; blocks MITM &amp; offline guessing</text>
+    <!-- Connector rails to card -->
+    <line x1="168" y1="484" x2="256" y2="484" stroke="#0891B2" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="168" cy="484" r="5" fill="#0891B2"/>
+    <line x1="1184" y1="484" x2="1272" y2="484" stroke="#0891B2" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="1272" cy="484" r="5" fill="#0891B2"/>
+
+    <!-- Step Card -->
+    <rect x="256" y="442" width="928" height="84" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="256" y="442" width="5" height="84" rx="2.5" fill="#0891B2"/>
+
+    <!-- Step Number Badge -->
+    <rect x="278" y="460" width="44" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="300" y="477.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0891B2">04</text>
+
+    <!-- Direction Glyph -->
+    <text x="300" y="508" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="16" fill="#64748B">→</text>
+
+    <!-- Text Content -->
+    <text x="342" y="469" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0891B2" letter-spacing="0.8">DOUBLE-SEALED RECORD LAYER</text>
+    <text x="342" y="492" font-family="'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#0B1120">AES-256-GCM (ring) inside every QUIC stream · 256 KiB max records · per-stream nonces</text>
+    <text x="342" y="513" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">Protects recorded traffic against future quantum adversaries; rejects replay &amp; splicing</text>
+    <!-- Connector rails to card -->
+    <line x1="168" y1="582" x2="256" y2="582" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="168" cy="582" r="5" fill="#059669"/>
+    <line x1="1184" y1="582" x2="1272" y2="582" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+    <circle cx="1272" cy="582" r="5" fill="#059669"/>
+
+    <!-- Step Card -->
+    <rect x="256" y="540" width="928" height="84" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="256" y="540" width="5" height="84" rx="2.5" fill="#059669"/>
+
+    <!-- Step Number Badge -->
+    <rect x="278" y="558" width="44" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="300" y="575.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#059669">05</text>
+
+    <!-- Direction Glyph -->
+    <text x="300" y="606" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="16" fill="#64748B">⇒</text>
+
+    <!-- Text Content -->
+    <text x="342" y="567" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#059669" letter-spacing="0.8">STRIPED TRANSFER &amp; STATELESS RESUME</text>
+    <text x="342" y="590" font-family="'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#0B1120">8 MiB segments striped across 8–64 parallel QUIC streams · atomic .rift-part writes</text>
+    <text x="342" y="611" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">BLAKE3 segment verification resumes after kill -9 or power loss with no state file</text>
+  </g>
+  <rect x="0.5" y="0.5" width="1439" height="659" rx="18" stroke="#CBD5E1" stroke-width="1.2"/>
+</svg>

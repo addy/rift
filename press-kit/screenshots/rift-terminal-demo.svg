@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800" fill="none">
+  <defs>
+    <linearGradient id="td-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07090E"/>
+      <stop offset="100%" stop-color="#0C111D"/>
+    </linearGradient>
+    <radialGradient id="td-center-glow" cx="50%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#07090E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="td-bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <filter id="td-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="800" fill="url(#td-bg)"/>
+  <rect width="1600" height="800" fill="url(#td-center-glow)"/>
+
+  <!-- Header label -->
+  <text x="800" y="56" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="600" fill="#F8FAFC" letter-spacing="-0.3">
+    Direct peer-to-peer transfer in two commands
+  </text>
+  <text x="800" y="84" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13.5" fill="#94A3B8">
+    No accounts · No file server · Post-quantum CPace + ML-KEM-1024 · Resumable with BLAKE3
+  </text>
+
+  <!-- LEFT PANE: Sender -->
+  <g transform="translate(52, 120)" filter="url(#td-shadow)">
+    <rect width="722" height="580" rx="16" fill="#0B101B" stroke="#223047" stroke-width="1.4"/>
+    <!-- Titlebar -->
+    <rect width="722" height="44" rx="16" fill="#121A2B"/>
+    <rect y="28" width="722" height="16" fill="#121A2B"/>
+    <line x1="0" y1="44" x2="722" y2="44" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="24" cy="22" r="5.5" fill="#EF4444" opacity="0.8"/>
+    <circle cx="44" cy="22" r="5.5" fill="#F59E0B" opacity="0.8"/>
+    <circle cx="64" cy="22" r="5.5" fill="#22C55E" opacity="0.8"/>
+    <text x="361" y="27" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#94A3B8">SENDER  —  macOS · ~/Pictures</text>
+    <rect x="614" y="11" width="90" height="22" rx="11" fill="#0F2435" stroke="#1E4B6B" stroke-width="1"/>
+    <text x="659" y="25.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#22D3EE">rift send</text>
+
+    <!-- Terminal Content -->
+    <g font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="14.5">
+      <text x="28" y="86" fill="#22D3EE">$</text>
+      <text x="48" y="86" fill="#F8FAFC" font-weight="600">rift send holiday-photos/</text>
+
+      <text x="28" y="120" fill="#CBD5E1">Sending 412 files (3.81 GiB)</text>
+      <text x="28" y="146" fill="#94A3B8">Relay: <tspan fill="#818CF8">https://use1-1.relay.iroh.network.n0.computer./</tspan></text>
+
+      <text x="28" y="186" fill="#CBD5E1">On the other computer, run:</text>
+
+      <!-- Pairing command highlight box -->
+      <rect x="28" y="204" width="666" height="48" rx="10" fill="#0F1B30" stroke="#1E4B6B" stroke-width="1.2"/>
+      <text x="52" y="234" fill="#94A3B8">rift receive <tspan fill="#22D3EE" font-weight="700">4821-ocean-tiger-maple</tspan></text>
+
+      <text x="28" y="284" fill="#94A3B8">Share the code over a channel you trust. It works once.</text>
+      <text x="28" y="320" fill="#34D399">Receiver connected and verified. Waiting for them to accept...</text>
+
+      <!-- Progress bar line -->
+      <text x="28" y="372" fill="#E2E8F0">3.81 GiB / 3.81 GiB</text>
+      <rect x="218" y="360" width="212" height="12" rx="6" fill="#1E293B"/>
+      <rect x="218" y="360" width="212" height="12" rx="6" fill="url(#td-bar-grad)"/>
+      <text x="446" y="372" fill="#22D3EE">284.8 MiB/s</text>
+      <text x="564" y="372" fill="#94A3B8">eta 0s</text>
+      <text x="634" y="372" fill="#34D399">direct</text>
+
+      <!-- Final summary -->
+      <rect x="28" y="406" width="666" height="62" rx="10" fill="#0B1F1E" stroke="#164E4A" stroke-width="1"/>
+      <text x="46" y="432" fill="#34D399" font-weight="600">Sent 412 files, 3.81 GiB</text>
+      <text x="46" y="454" fill="#94A3B8">(3.81 GiB transferred in 13.7s, 284.8 MiB/s, <tspan fill="#34D399">direct</tspan>)</text>
+
+      <text x="28" y="512" fill="#22D3EE">$</text>
+      <rect x="48" y="497" width="9" height="18" rx="1.5" fill="#22D3EE" opacity="0.8"/>
+
+      <!-- Subtle footer note inside pane -->
+      <text x="28" y="556" font-size="11.5" fill="#475569">8 parallel QUIC streams · 8 MiB segments · secrets zeroized on drop</text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANE: Receiver -->
+  <g transform="translate(826, 120)" filter="url(#td-shadow)">
+    <rect width="722" height="580" rx="16" fill="#0B101B" stroke="#223047" stroke-width="1.4"/>
+    <!-- Titlebar -->
+    <rect width="722" height="44" rx="16" fill="#121A2B"/>
+    <rect y="28" width="722" height="16" fill="#121A2B"/>
+    <line x1="0" y1="44" x2="722" y2="44" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="24" cy="22" r="5.5" fill="#EF4444" opacity="0.8"/>
+    <circle cx="44" cy="22" r="5.5" fill="#F59E0B" opacity="0.8"/>
+    <circle cx="64" cy="22" r="5.5" fill="#22C55E" opacity="0.8"/>
+    <text x="361" y="27" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#94A3B8">RECEIVER  —  Linux · ~/Downloads</text>
+    <rect x="598" y="11" width="106" height="22" rx="11" fill="#1A1B36" stroke="#3730A3" stroke-width="1"/>
+    <text x="651" y="25.5" text-anchor="middle" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#818CF8">rift receive</text>
+
+    <!-- Terminal Content -->
+    <g font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="14.5">
+      <text x="28" y="86" fill="#818CF8">$</text>
+      <text x="48" y="86" fill="#F8FAFC" font-weight="600">rift receive <tspan fill="#22D3EE">4821-ocean-tiger-maple</tspan></text>
+
+      <text x="28" y="120" fill="#94A3B8">Looking for the sender...</text>
+      <text x="28" y="152" fill="#E2E8F0">Incoming: 412 files in 9 folders, 3.81 GiB total</text>
+
+      <text x="44" y="182" fill="#94A3B8">holiday-photos/DSC04812.ARW</text>
+      <text x="44" y="206" fill="#94A3B8">holiday-photos/DSC04813.ARW</text>
+      <text x="44" y="230" fill="#94A3B8">holiday-photos/DSC04814.ARW</text>
+      <text x="44" y="254" fill="#64748B">... and 409 more</text>
+
+      <text x="28" y="294" fill="#E2E8F0">Save into /home/sam/Downloads? [y/N] <tspan fill="#34D399" font-weight="700">y</tspan></text>
+
+      <!-- Progress bar line -->
+      <text x="28" y="372" fill="#E2E8F0">3.81 GiB / 3.81 GiB</text>
+      <rect x="218" y="360" width="212" height="12" rx="6" fill="#1E293B"/>
+      <rect x="218" y="360" width="212" height="12" rx="6" fill="url(#td-bar-grad)"/>
+      <text x="446" y="372" fill="#22D3EE">284.8 MiB/s</text>
+      <text x="564" y="372" fill="#94A3B8">eta 0s</text>
+      <text x="634" y="372" fill="#34D399">direct</text>
+
+      <!-- Final summary -->
+      <rect x="28" y="406" width="666" height="62" rx="10" fill="#0B1F1E" stroke="#164E4A" stroke-width="1"/>
+      <text x="46" y="432" fill="#34D399" font-weight="600">Received 412 files, 3.81 GiB</text>
+      <text x="46" y="454" fill="#94A3B8">(3.81 GiB transferred in 13.7s, 284.8 MiB/s, <tspan fill="#34D399">direct</tspan>)</text>
+
+      <text x="28" y="512" fill="#818CF8">$</text>
+      <rect x="48" y="497" width="9" height="18" rx="1.5" fill="#818CF8" opacity="0.8"/>
+
+      <!-- Subtle footer note inside pane -->
+      <text x="28" y="556" font-size="11.5" fill="#475569">Atomic .rift-part writes · symlink &amp; traversal refusal · zero overwrites by default</text>
+    </g>
+  </g>
+
+  <!-- Center P2P Bridge Connector Pill -->
+  <g transform="translate(756, 360)">
+    <line x1="-10" y1="20" x2="98" y2="20" stroke="url(#td-bar-grad)" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <circle cx="44" cy="20" r="22" fill="#0B1220" stroke="url(#td-bar-grad)" stroke-width="2"/>
+    <path d="M 35 20 L 53 20 M 47 14 L 53 20 L 47 26" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Bottom caption bar -->
+  <rect x="440" y="728" width="720" height="40" rx="20" fill="#0E1525" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="468" cy="748" r="4.5" fill="#34D399"/>
+  <text x="484" y="753" font-family="'MonoLisa', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#CBD5E1">
+    QUIC hole-punched direct path  ·  AES-256-GCM record layer  ·  github.com/addy/rift
+  </text>
+</svg>
