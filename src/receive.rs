@@ -71,7 +71,16 @@ pub async fn receive(opts: ReceiveOptions) -> Result<Summary> {
 
     let endpoint = net::bind(None, &opts.net).await?;
     let result = async {
-        let conn = connect(&endpoint, &pairing, &opts, ui).await?;
+        let conn = if !opts.net.offline && opts.peer_addrs.is_empty() {
+            tokio::select! {
+                res = connect(&endpoint, &pairing, &opts, ui) => res?,
+                (url, reason) = net::wait_auth_denied(&endpoint) => {
+                    return Err(net::auth_denied_error(&url, &reason, opts.net.relay.has_auth_token()));
+                }
+            }
+        } else {
+            connect(&endpoint, &pairing, &opts, ui).await?
+        };
         let result = session(&endpoint, &conn, pairing, &opts, &out, ui).await;
         match &result {
             Ok(_) => {
@@ -303,9 +312,16 @@ async fn session(
     let _: Done = rx.recv_message(64).await.context("the sender disconnected")?;
     tx.send_message(&Finished).await?;
     tx.get_mut().finish().ok();
+    let path = net::path_kind(conn);
     progress.finish_and_clear();
 
-    Ok(Summary { files: n, total_bytes: total, transferred_bytes: total - already, elapsed: began.elapsed() })
+    Ok(Summary {
+        files: n,
+        total_bytes: total,
+        transferred_bytes: total - already,
+        elapsed: began.elapsed(),
+        path,
+    })
 }
 
 fn describe_offer(manifest: &Manifest, total: u64, ui: Ui) {

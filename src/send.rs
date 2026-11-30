@@ -16,7 +16,7 @@ use std::{
 use anyhow::{Context, Result, anyhow, bail};
 use indicatif::{HumanBytes, ProgressBar};
 use iroh::{
-    Endpoint, EndpointId,
+    Endpoint, EndpointId, RelayUrl,
     endpoint::{Connection, Incoming, RecvStream, SendStream},
 };
 use tokio::{
@@ -30,7 +30,7 @@ use crate::{
     code::{Mode, Pairing},
     crypto::{CLIENT_FINISH_LEN, CLIENT_HELLO_LEN, Responder, SessionKeys},
     fsutil::{self, Scan},
-    net::{self, NetOptions},
+    net::{self, NetOptions, RelayWait},
     proto::{
         Done, FileHeader, Finished, Go, MAX_MESSAGE, Reply, ResumeClaim, Verdict, segment_count,
         segment_range,
@@ -63,6 +63,7 @@ pub struct SendOptions {
 /// A bound endpoint with a pairing secret, waiting for the receiver.
 pub struct Sender {
     endpoint: Endpoint,
+    home_relay: Option<RelayUrl>,
     pairing: Pairing,
     scan: Scan,
     max_attempts: u32,
@@ -94,18 +95,43 @@ impl Sender {
         let pairing =
             if opts.ticket { Pairing::generate_ticket()? } else { Pairing::generate_code(opts.words)? };
         let endpoint = net::bind(Some(&pairing.endpoint_secret), &opts.net).await?;
-        if !opts.net.offline {
+        let home_relay = if !opts.net.offline {
             // Publishing our address needs a relay connection first.
-            if timeout(Duration::from_secs(10), endpoint.online()).await.is_err() {
-                ui.say("warning: could not reach a relay server yet; the receiver may not find this machine");
+            match net::wait_online(&endpoint, Duration::from_secs(10)).await {
+                RelayWait::Connected(url) => Some(url),
+                RelayWait::AuthDenied { url, reason } => {
+                    endpoint.close().await;
+                    return Err(net::auth_denied_error(&url, &reason, opts.net.relay.has_auth_token()));
+                }
+                RelayWait::TimedOut { last_error } => {
+                    match last_error {
+                        Some((url, err)) => ui.say(format!(
+                            "warning: could not reach relay {url} yet ({err}); the receiver may not find this machine"
+                        )),
+                        None => ui.say(
+                            "warning: could not reach a relay server yet; the receiver may not find this machine",
+                        ),
+                    }
+                    None
+                }
             }
-        }
+        } else {
+            None
+        };
         let max_attempts = match pairing.mode {
             Mode::Code => opts.max_attempts.max(1),
             // A 256-bit secret cannot be guessed, so failures are only noise.
             Mode::Ticket => u32::MAX,
         };
-        Ok(Self { endpoint, pairing, scan, max_attempts, parallel: opts.parallel.clamp(1, 64), ui })
+        Ok(Self {
+            endpoint,
+            home_relay,
+            pairing,
+            scan,
+            max_attempts,
+            parallel: opts.parallel.clamp(1, 64),
+            ui,
+        })
     }
 
     /// The code or ticket to give to the receiver.
@@ -115,6 +141,11 @@ impl Sender {
 
     pub fn mode(&self) -> Mode {
         self.pairing.mode
+    }
+
+    /// The connected home relay, if online.
+    pub fn home_relay(&self) -> Option<&RelayUrl> {
+        self.home_relay.as_ref()
     }
 
     pub fn file_count(&self) -> usize {
@@ -132,7 +163,7 @@ impl Sender {
 
     /// Waits for the receiver, then transfers everything.
     pub async fn run(self) -> Result<Summary> {
-        let Self { endpoint, pairing, scan, max_attempts, parallel, ui } = self;
+        let Self { endpoint, home_relay: _, pairing, scan, max_attempts, parallel, ui } = self;
         let result = async {
             let paired = pair(&endpoint, &pairing, max_attempts, ui).await?;
             drop(pairing);
@@ -344,6 +375,7 @@ async fn transfer(paired: Paired, scan: Arc<Scan>, parallel: usize, ui: Ui) -> R
         .recv_message(64)
         .await
         .context("the receiver disconnected before confirming that everything arrived")?;
+    let path = net::path_kind(&conn);
     progress.finish_and_clear();
 
     Ok(Summary {
@@ -351,6 +383,7 @@ async fn transfer(paired: Paired, scan: Arc<Scan>, parallel: usize, ui: Ui) -> R
         total_bytes: total,
         transferred_bytes: total - already,
         elapsed: began.elapsed(),
+        path,
     })
 }
 

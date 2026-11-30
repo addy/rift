@@ -24,8 +24,9 @@ data-encoding = "2"
 walkdir = "2"
 
 [dev-dependencies]
-# Local relay and DNS servers for the rendezvous test.
+# Local relay and DNS servers for the rendezvous and auth-gated relay tests.
 iroh = { version = "1.4", features = ["test-utils"] }
+iroh-relay = { version = "1.4", features = ["server", "test-utils"] }
 
 [profile.release]
 lto = "thin"

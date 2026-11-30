@@ -3183,6 +3183,7 @@ dependencies = [
  "data-encoding",
  "indicatif",
  "iroh",
+ "iroh-relay",
  "libcrux-ml-kem",
  "pake-cpace",
  "postcard",

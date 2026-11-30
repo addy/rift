@@ -43,6 +43,8 @@ pub struct Summary {
     /// Bytes that actually crossed the network this session.
     pub transferred_bytes: u64,
     pub elapsed: Duration,
+    /// Selected transport path at transfer end (`"direct"`, `"relayed"`, or `"connecting"`).
+    pub path: &'static str,
 }
 
 impl Display for Summary {
@@ -50,13 +52,17 @@ impl Display for Summary {
         let secs = self.elapsed.as_secs_f64().max(1e-3);
         write!(
             f,
-            "{} file{}, {} ({} transferred in {:.1}s, {}/s)",
+            "{} file{}, {} ({} transferred in {:.1}s, {}/s",
             self.files,
             if self.files == 1 { "" } else { "s" },
             HumanBytes(self.total_bytes),
             HumanBytes(self.transferred_bytes),
             secs,
             HumanBytes((self.transferred_bytes as f64 / secs) as u64),
-        )
+        )?;
+        if self.path != "connecting" {
+            write!(f, ", {}", self.path)?;
+        }
+        f.write_str(")")
     }
 }

@@ -29,8 +29,11 @@ by anyone else**. Treat it accordingly until it has been.
 | Symmetric crypto | AES-256-GCM, HKDF-SHA512, HMAC-SHA512, CSPRNG | `ring` |
 | Resume hashing | BLAKE3 | `blake3` |
 
-There is no rift server. The only third-party infrastructure is iroh's
-public relay and DNS servers (run by n0), and `--offline` removes even that.
+There is no rift server. By default the only third-party infrastructure is
+iroh's public relay and DNS servers (run by n0). `--relay URL` / `RIFT_RELAY`
+(with `RIFT_RELAY_TOKEN` for token-gated relays) switches relaying to your own
+`iroh-relay` while keeping n0's DNS/pkarr for code lookup, and `--offline`
+removes all servers.
 
 ## 2. Pairing secrets
 
@@ -227,7 +230,7 @@ including disk I/O; real networks will be limited by the link):
 
 ## 8. What has and has not been tested
 
-Tested (`cargo test`, 41 tests, plus manual CLI runs):
+Tested (`cargo test`, 56 tests, plus live CLI runs on macOS):
 
 - Handshake: agreement, wrong code, mismatched TLS binding or identities,
   tampered KEM values, malformed and identity-point inputs.
@@ -237,15 +240,17 @@ Tested (`cargo test`, 41 tests, plus manual CLI runs):
 - Whole transfers over real QUIC on loopback: directories, empty files and
   folders, tickets, attempt limiting, resume from partial / corrupt / stale
   data, conflicts and `--overwrite`.
-- Rendezvous from the code alone through a **local** relay and DNS server.
+- Rendezvous from the code alone through a **local** relay and DNS server,
+  including token-gated relays, forced relay-only transfers, and fast
+  auth-denial reporting on both sender and receiver.
+- **Public internet path (n0 relays + DNS/pkarr)**: forced relay-only transfers
+  and full CLI short-code / ticket transfers on macOS (verifying initial relay
+  rendezvous, direct path upgrade, and SHA-256 integrity).
 
 Not tested:
 
-- **The public internet path.** The build environment could not reach n0's
-  relay and DNS servers, so real NAT traversal and the public lookup service
-  were not exercised. The local rendezvous test covers the same code path
-  against iroh's test servers.
-- Windows and macOS (developed and run on Linux only).
+- Windows, and diverse cross-NAT / double-NAT topologies across two separate
+  networks.
 - Lossy or high-latency links, very large trees, files over a few GiB.
 
 ## 9. Dependencies and assurance
@@ -262,14 +267,16 @@ Not tested:
   as an untrusted transport as far as it can, but a memory-safety bug there
   is still a bug in rift.
 
-Secrets held by rift itself (code, password, session keys, KEM seeds) are
-zeroized on drop. Nothing is written to disk except received files.
+Secrets held by rift itself (code, password, session keys, KEM seeds, and
+`RIFT_RELAY_TOKEN`) are zeroized on drop and redacted from debug output; the
+relay token is read from the environment only, never from command-line
+arguments. Nothing is written to disk except received files.
 
 ## 10. Known limitations and next steps
 
 1. Independent review of sections 3-4 before relying on this for anything
    sensitive.
-2. Try it across real networks; add `--relay URL` for self-hosted relays.
+2. Exercise across more real-world NAT/firewall topologies and Windows.
 3. No automatic reconnect inside one session: an interrupted transfer needs
    `send` and `receive` to be run again.
 4. No `fsync` before reporting success; a power cut right after completion

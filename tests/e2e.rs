@@ -29,7 +29,7 @@ fn pattern(len: usize, seed: u8) -> Vec<u8> {
 }
 
 fn net() -> NetOptions {
-    NetOptions { offline: true, bind: Some("127.0.0.1:0".parse().unwrap()), customize: None }
+    NetOptions { offline: true, bind: Some("127.0.0.1:0".parse().unwrap()), ..NetOptions::default() }
 }
 
 async fn sender(paths: Vec<PathBuf>, ticket: bool, max_attempts: u32) -> (Sender, SocketAddr) {
